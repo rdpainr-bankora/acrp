@@ -1,0 +1,548 @@
+/* --- RESET Y VARIABLES --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --primary: #00d2ff;
+    --accent: #ff0055; /* Color para lo delictivo */
+    --bg: #0a0b10;
+    --nav-bg: rgba(13, 14, 20, 0.95);
+    --glass: rgba(255, 255, 255, 0.03);
+}
+
+body {
+    background-color: var(--bg);
+    color: white;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+/* --- NAVBAR ELEGANTE --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: var(--nav-bg);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.logo { font-size: 1.5rem; font-weight: 900; letter-spacing: 2px; }
+.logo span { color: var(--primary); }
+
+.navbar ul { display: flex; list-style: none; gap: 30px; }
+
+.navbar ul li a {
+    text-decoration: none;
+    color: #8b8e9f;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.navbar ul li a:hover, .navbar ul li a.active { color: var(--primary); }
+
+.btn-discord {
+    background: var(--primary);
+    color: black !important;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold !important;
+}
+
+/* --- HERO SECTION (INICIO) --- */
+.hero {
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(circle at center, #161a2e 0%, var(--bg) 100%);
+}
+
+.hero-content h1 { font-size: 4rem; margin-bottom: 20px; }
+.hero-content p { color: #8b8e9f; max-width: 700px; margin: 0 auto 30px; }
+
+.btn-main {
+    background: var(--primary);
+    padding: 15px 35px;
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    margin: 10px;
+    display: inline-block;
+}
+
+/* --- PÁGINAS DE CONTENIDO --- */
+.content-page { padding: 80px 10%; }
+.container { max-width: 900px; margin: 0 auto; }
+
+.category-tag {
+    color: var(--primary);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+}
+
+.rule-block {
+    background: var(--glass);
+    padding: 30px;
+    border-radius: 15px;
+    margin: 20px 0;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+h3 { color: var(--primary); margin-bottom: 15px; }
+
+/* Estilos específicos para Autobahn */
+.status-banner {
+    background: rgba(0, 255, 127, 0.1);
+    border: 1px solid #00ff7f;
+    padding: 15px;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.status-dot.green {
+    width: 12px;
+    height: 12px;
+    background: #00ff7f;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00ff7f;
+}
+
+.rules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.rule-card {
+    background: var(--glass);
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+}
+
+.card-num {
+    font-size: 0.8rem;
+    color: var(--primary);
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.warning-box {
+    background: rgba(255, 0, 85, 0.1);
+    border: 1px solid var(--accent);
+    padding: 30px;
+    border-radius: 15px;
+    margin-top: 40px;
+}
+
+.disposition {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border);
+}
+
+/* Grid de Conceptos Estilo Fichas */
+.concepts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.concept-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.concept-card h3 {
+    margin-top: 0;
+    font-size: 1.1rem;
+    color: var(--primary);
+    text-transform: uppercase;
+}
+
+.concept-card p {
+    font-size: 0.9rem;
+    color: #b0b3c1;
+    margin: 0;
+}
+
+/* Variantes de Color para Entender Rápido */
+.concept-card.highlight { border-top: 3px solid var(--primary); background: rgba(0, 210, 255, 0.05); }
+.concept-card.danger { border-top: 3px solid #ff4d4d; }
+.concept-card.warning { border-top: 3px solid #f1c40f; }
+.concept-card.info { border-top: 3px solid #9d50bb; }
+
+.concept-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.final-note {
+    margin-top: 50px;
+    text-align: center;
+    padding: 30px;
+    background: rgba(0, 210, 255, 0.03);
+    border-radius: 10px;
+    border: 1px dashed var(--primary);
+}
+
+/* Estilos Específicos para Delictiva */
+.color-red {
+    color: #ff0055 !important;
+}
+
+.crime-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.crime-card {
+    background: linear-gradient(135deg, rgba(255, 0, 85, 0.1) 0%, rgba(0,0,0,0.5) 100%);
+    border: 1px solid rgba(255, 0, 85, 0.2);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.crime-card h4 {
+    color: #ff0055;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.delictiva-item {
+    background: rgba(255, 255, 255, 0.02);
+    border-left: 4px solid #ff0055;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 0 10px 10px 0;
+}
+
+.delictiva-item h3 {
+    font-size: 1.1rem;
+    color: white;
+    margin-bottom: 5px;
+}
+
+.warning-panel {
+    background: #1a0a0d;
+    border: 1px dashed #ff0055;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.warning-panel h3 {
+    color: #ff0055;
+    margin-bottom: 10px;
+}
+
+/* --- ESTILOS PARA LA SECCIÓN DELICTIVA --- */
+.red-tag {
+    color: #ff4757 !important;
+    border: 1px solid #ff4757;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.intro-box {
+    background: rgba(255, 71, 87, 0.05);
+    border-left: 4px solid #ff4757;
+    padding: 20px;
+    margin: 30px 0;
+    font-style: italic;
+    color: #ced4da;
+}
+
+.rules-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.rule-card-delict {
+    background: #111216;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 35px;
+    border-radius: 12px;
+}
+
+.rule-card-delict h2 {
+    color: #ff4757;
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 71, 87, 0.2);
+    padding-bottom: 10px;
+}
+
+.rule-card-delict h3 {
+    color: #ffffff;
+    font-size: 1.1rem;
+    margin: 15px 0 5px 0;
+}
+
+.rule-card-delict ul {
+    padding-left: 20px;
+}
+
+.rule-card-delict ul li {
+    margin-bottom: 10px;
+    color: #a4a9b7;
+}
+
+.legal-footer {
+    margin-top: 60px;
+    padding: 40px;
+    background: linear-gradient(180deg, transparent, rgba(255, 71, 87, 0.1));
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid rgba(255, 71, 87, 0.2);
+}
+
+.legal-footer h3 {
+    color: #ff4757;
+    letter-spacing: 2px;
+}
+
+/* --- ESTILOS PARA EMS Y BOMBEROS --- */
+.medical-tag {
+    color: #00d2ff !important;
+    border: 1px solid #00d2ff;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.medical-intro {
+    background: rgba(0, 210, 255, 0.05);
+    border-left: 4px solid #00d2ff;
+    padding: 20px;
+    margin: 30px 0;
+    color: #e0e0e0;
+}
+
+.ems-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.ems-card {
+    background: #111216;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    transition: 0.3s;
+}
+
+.ems-card:hover {
+    border-color: rgba(0, 210, 255, 0.3);
+}
+
+.fire-border {
+    border-left: 4px solid #ff6b00;
+}
+
+.card-icon {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.ems-card h2 {
+    color: #ffffff;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+
+.ems-card ul {
+    padding-left: 15px;
+    color: #a4a9b7;
+}
+
+.ems-card ul li {
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.ems-footer {
+    margin-top: 40px;
+    padding: 30px;
+    text-align: center;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ems-footer h3 {
+    color: #00d2ff;
+    margin-bottom: 10px;
+}
+
+/* Ajuste para móviles */
+@media (max-width: 768px) {
+    .ems-grid { grid-template-columns: 1fr; }
+}
+
+/* --- ESTILOS POLICIALES --- */
+.police-tag {
+    color: #3498db !important;
+    border: 1px solid #3498db;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.police-intro-box {
+    background: rgba(52, 152, 219, 0.05);
+    border-left: 4px solid #3498db;
+    padding: 25px;
+    margin: 30px 0;
+    color: #d1d5db;
+    font-style: italic;
+}
+
+.police-card-modern {
+    background: #111216;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.police-card-modern.blue-accent {
+    border-right: 4px solid #3498db;
+}
+
+.police-card-modern h3 {
+    color: #3498db;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+}
+
+.police-disposition {
+    margin-top: 50px;
+    text-align: center;
+    padding: 40px;
+    background: linear-gradient(0deg, rgba(52, 152, 219, 0.1) 0%, transparent 100%);
+    border: 1px solid rgba(52, 152, 219, 0.2);
+    border-radius: 20px;
+}
+
+.police-disposition h3 {
+    color: #3498db;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+/* Responsivo para el grid */
+@media (max-width: 768px) {
+    .rules-grid { display: block; }
+}
+
+.nav-logo {
+    height: 40px;
+    width: auto;
+    vertical-align: middle;
+    margin-right: 10px;
+}
+
+.main-logo {
+    width: 200px; /* O el tamaño que prefieras */
+    height: auto;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 10px rgba(0, 210, 255, 0.3));
+}
+
+/* --- ESTILOS PARA EL LOGO REDONDEADO --- */
+
+/* Logo de la barra de navegación */
+.nav-logo {
+    height: 45px;          /* Un poco más grande para que se note el círculo */
+    width: 45px;           /* Forzamos ancho igual al alto para círculo perfecto */
+    border-radius: 50%;    /* ESTO HACE EL CÍRCULO */
+    border: 2px solid var(--primary); /* Un borde neón alrededor */
+    vertical-align: middle;
+    margin-right: 12px;
+    object-fit: cover;     /* Asegura que la imagen no se deforme dentro del círculo */
+}
+
+/* Logo grande de la pantalla de inicio */
+.main-logo {
+    width: 180px;          /* Tamaño grande para el inicio */
+    height: 180px;         /* Alto igual al ancho */
+    border-radius: 50%;    /* ESTO HACE EL CÍRCULO */
+    border: 4px solid var(--primary); /* Borde neón más grueso */
+    margin-bottom: 30px;
+    filter: drop-shadow(0 0 20px rgba(0, 210, 255, 0.6)); /* Brillo intenso */
+    animation: float 3s ease-in-out infinite; /* Efecto flotar */
+    object-fit: cover;     /* Asegura que la imagen no se deforme */
+    display: block;        /* Para centrarlo bien */
+    margin-left: auto;     /* Centrado automático horizontal */
+    margin-right: auto;    /* Centrado automático horizontal */
+}
+
+/* Animación para que el logo flote suavemente (mantenla igual) */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Ajuste del logo en móviles */
+@media (max-width: 768px) {
+    .main-logo { width: 130px; height: 130px; }
+}
+
+/* --- SECCIÓN HERO CON IMAGEN DE FONDO --- */
+.hero {
+    height: 100vh; /* Ocupa el 100% de la pantalla del usuario */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+
+    /* CAPA 1: El degradado oscuro para que el texto resalte */
+    /* CAPA 2: La URL de tu imagen */
+    background: 
+        linear-gradient(rgba(0, 0, 0, 0.6), rgba(10, 11, 16, 1)), 
+        url('https://media.discordapp.net/attachments/1394358592974622852/1461425307541176423/image.png?ex=69a5d561&is=69a483e1&hm=2bbafe6b14b3cf1ea48e3e1dffd8739542eaad845c61925970a06778e05216c8&=&format=webp&quality=lossless&width=1525&height=614');
+
+    background-position: center; /* Centra la imagen */
+    background-size: cover;      /* La ajusta para que no se vea estirada */
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* EFECTO PRO: La foto se queda quieta al bajar */
+}
+
+.hero-content {
+    z-index: 2; /* Asegura que el texto esté por encima de la foto */
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: clamp(2.5rem, 8vw, 4.5rem); /* Se adapta al tamaño de pantalla */
+    text-shadow: 0 5px 15px rgba(0, 0, 0, 0.5); /* Sombra para que flote sobre la foto */
+    margin-bottom: 15px;
+}
